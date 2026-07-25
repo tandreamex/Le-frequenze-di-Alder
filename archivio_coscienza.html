@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Archivio della Coscienza — La Frequenza di Alder Venn</title>
+<meta name="description" content="Tre carte sulla coscienza: un saggio sulle sue origini, il Teorema di Alder Venn e la Teoria dello Scarto Risonante.">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18149444275"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18149444275');
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --nero:#0a0a08;
+    --fumo:#111110;
+    --cenere:#1e1e1b;
+    --grigio:#3a3a35;
+    --nebbia:#6b6b62;
+    --polvere:#9a9a8e;
+    --carta:#e8e4d8;
+    --crema:#f2edd8;
+    --rosso:#8b1a1a;
+    --rosso-vivo:#b02020;
+    --font-titolo:'Cormorant Garamond', serif;
+    --font-mono:'Courier Prime', monospace;
+    --pad:10vw;
+  }
+
+  html { scroll-behavior:smooth; }
+
+  body {
+    background:var(--nero); color:var(--carta);
+    font-family:var(--font-titolo); font-weight:300;
+    overflow-x:hidden;
+  }
+
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity:.35; pointer-events:none; z-index:100;
+  }
+
+  /* ————— NAV ————— */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:60;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.1rem var(--pad);
+    backdrop-filter:blur(12px); background:rgba(10,10,8,.75);
+    border-bottom:1px solid transparent; transition:border-color .4s ease, padding .4s ease;
+  }
+  nav.scrolled { border-bottom-color:var(--cenere); padding:.8rem var(--pad); }
+  .nav-logo {
+    font-family:var(--font-mono); font-size:.6rem; letter-spacing:.3em;
+    text-transform:uppercase; color:var(--polvere); text-decoration:none;
+  }
+  .nav-logo span { color:var(--rosso-vivo); }
+  .nav-links { display:flex; gap:1.7rem; list-style:none; }
+  .nav-links a {
+    font-family:var(--font-mono); font-size:.58rem; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--nebbia); text-decoration:none; transition:color .3s;
+  }
+  .nav-links a:hover { color:var(--carta); }
+  @media (max-width:900px){ .nav-links { display:none; } }
+
+  /* ————— HERO ————— */
+  .hero {
+    min-height:78vh; padding:20vh var(--pad) 10vh;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .hero::after {
+    content:''; position:absolute; right:-10vw; top:40%;
+    transform:translateY(-50%); width:50vw; height:70vh;
+    background:radial-gradient(ellipse at center, rgba(139,26,26,.10), transparent 70%);
+    pointer-events:none;
+  }
+  .kicker {
+    font-family:var(--font-mono); font-size:.6rem; letter-spacing:.32em;
+    text-transform:uppercase; color:var(--rosso); margin-bottom:2.4rem;
+  }
+  .titolo {
+    font-size:clamp(2.6rem,7vw,6.4rem); font-weight:300; line-height:.98;
+    letter-spacing:-.02em; color:var(--crema);
+  }
+  .titolo em { font-style:italic; color:var(--polvere); }
+  .hero-lead {
+    margin-top:2.6rem; max-width:640px;
+    font-size:clamp(1rem,1.8vw,1.2rem); font-style:italic;
+    color:var(--polvere); line-height:1.8;
+  }
+  .linea-rossa { width:60px; height:1px; background:var(--rosso-vivo); margin:2.4rem 0; }
+
+  /* ————— INDICE ————— */
+  .indice { padding:0 var(--pad) 9vw; }
+  .indice-lista { list-style:none; border-top:1px solid var(--cenere); }
+  .indice-lista li { border-bottom:1px solid var(--cenere); }
+  .indice-lista a {
+    display:grid; grid-template-columns:3rem 1fr auto; gap:1.5rem; align-items:baseline;
+    padding:1.7rem 0; text-decoration:none; transition:padding-left .35s ease, background .35s ease;
+  }
+  .indice-lista a:hover { padding-left:1.2rem; background:linear-gradient(90deg, rgba(139,26,26,.07), transparent 60%); }
+  .indice-num {
+    font-family:var(--font-titolo); font-style:italic; font-size:1.4rem;
+    color:transparent; -webkit-text-stroke:1px rgba(176,32,32,.6);
+  }
+  .indice-titolo { font-size:clamp(1.15rem,2.2vw,1.6rem); color:var(--crema); }
+  .indice-tag {
+    font-family:var(--font-mono); font-size:.55rem; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--nebbia);
+  }
+
+  /* ————— CARTE ————— */
+  .carta { padding:9vw var(--pad); border-top:1px solid var(--cenere); }
+  .carta-head { max-width:820px; margin-bottom:4rem; }
+  .carta-num {
+    font-family:var(--font-titolo); font-style:italic; font-size:clamp(3rem,7vw,5.5rem);
+    line-height:1; color:transparent; -webkit-text-stroke:1px rgba(176,32,32,.5);
+  }
+  .carta-tag {
+    font-family:var(--font-mono); font-size:.6rem; letter-spacing:.3em;
+    text-transform:uppercase; color:var(--rosso); margin:1.2rem 0 1rem;
+  }
+  .carta-titolo { font-size:clamp(1.9rem,4.4vw,3.2rem); font-weight:300; line-height:1.12; color:var(--crema); }
+  .carta-titolo em { font-style:italic; color:var(--polvere); }
+  .carta-sottotitolo {
+    margin-top:1.4rem; font-size:1.05rem; font-style:italic;
+    color:var(--nebbia); line-height:1.7;
+  }
+
+  .prosa { max-width:700px; }
+  .prosa p { font-size:clamp(1rem,1.55vw,1.1rem); line-height:1.9; color:var(--carta); }
+  .prosa p + p { margin-top:1.5em; }
+  .prosa h3 {
+    font-family:var(--font-mono); font-size:.62rem; letter-spacing:.26em;
+    text-transform:uppercase; color:var(--rosso); font-weight:400;
+    margin:3.4rem 0 1.4rem;
+  }
+  .prosa em { font-style:italic; color:var(--polvere); }
+  .prosa strong { font-weight:400; color:var(--crema); }
+
+  .tesi {
+    max-width:760px; margin:0 0 3.2rem; padding:2.2rem 2.4rem;
+    border:1px solid var(--cenere); background:var(--fumo);
+    font-size:clamp(1.15rem,2.3vw,1.5rem); font-style:italic; line-height:1.6; color:var(--crema);
+    position:relative;
+  }
+  .tesi::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--rosso);
+  }
+
+  .assioma {
+    max-width:760px; padding:1.9rem 2.2rem; margin-top:1px;
+    background:var(--fumo); border:1px solid var(--cenere);
+  }
+  .assioma + .assioma { border-top:none; }
+  .assioma-nome {
+    font-family:var(--font-mono); font-size:.6rem; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--rosso-vivo); margin-bottom:.9rem;
+  }
+  .assioma p { font-size:1.02rem; line-height:1.8; color:var(--polvere); font-style:italic; }
+
+  .voce-margine {
+    max-width:700px; margin-top:2.6rem; padding-left:1.4rem;
+    border-left:1px solid var(--grigio);
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em;
+    color:var(--nebbia); line-height:1.9;
+  }
+  .voce-margine b { color:var(--polvere); font-weight:400; letter-spacing:.16em; text-transform:uppercase; font-size:.62rem; }
+
+  .lista-pulita { max-width:700px; list-style:none; margin-top:1.6rem; }
+  .lista-pulita li {
+    padding:1.1rem 0 1.1rem 2.4rem; border-bottom:1px solid var(--cenere);
+    font-size:1rem; line-height:1.75; color:var(--polvere); position:relative;
+  }
+  .lista-pulita li::before {
+    content:''; position:absolute; left:0; top:1.55rem; width:14px; height:1px; background:var(--rosso);
+  }
+  .lista-pulita b { color:var(--carta); font-weight:400; }
+
+  .qed {
+    max-width:700px; margin-top:3rem; padding-top:1.6rem; border-top:1px solid var(--cenere);
+    font-family:var(--font-mono); font-size:.62rem; letter-spacing:.3em;
+    text-transform:uppercase; color:var(--rosso);
+  }
+
+  .chiusa {
+    max-width:700px; margin-top:3.4rem; font-size:1.05rem; font-style:italic;
+    color:var(--nebbia); line-height:1.85; border-top:1px solid var(--cenere); padding-top:2rem;
+  }
+
+  /* ————— RITORNO ————— */
+  .ritorno { padding:8vw var(--pad); border-top:1px solid var(--cenere); background:var(--fumo); }
+  .btn {
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
+    padding:1.05rem 2.1rem; text-decoration:none; display:inline-block; transition:all .3s ease;
+  }
+  .btn-primario { background:var(--carta); color:var(--nero); border:1px solid var(--carta); }
+  .btn-primario:hover { background:var(--crema); transform:translateY(-2px); box-shadow:0 10px 34px rgba(139,26,26,.25); }
+  .btn-secondario { background:transparent; color:var(--polvere); border:1px solid var(--grigio); }
+  .btn-secondario:hover { color:var(--carta); border-color:var(--polvere); transform:translateY(-2px); }
+  .cta-group { display:flex; flex-wrap:wrap; gap:1rem; margin-top:2.4rem; }
+
+  footer {
+    padding:3.5vw var(--pad); border-top:1px solid var(--cenere);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+  }
+  .footer-logo { font-family:var(--font-mono); font-size:.6rem; letter-spacing:.25em; color:var(--nebbia); text-transform:uppercase; }
+  .footer-links { display:flex; gap:1.8rem; list-style:none; }
+  .footer-links a {
+    font-family:var(--font-mono); font-size:.58rem; letter-spacing:.2em;
+    color:var(--nebbia); text-decoration:none; text-transform:uppercase; transition:color .3s;
+  }
+  .footer-links a:hover { color:var(--carta); }
+
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.visibile { opacity:1; transform:translateY(0); }
+
+  @media (max-width:600px){
+    :root { --pad:6vw; }
+    .carta { padding:14vw var(--pad); }
+    .indice-lista a { grid-template-columns:2.2rem 1fr; gap:1rem; }
+    .indice-tag { display:none; }
+    footer { flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">LFDA<span>V</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#carta-i">I. Origini</a></li>
+    <li><a href="#carta-ii">II. Teorema</a></li>
+    <li><a href="#carta-iii">III. Scarto Risonante</a></li>
+    <li><a href="index.html#acquisto">Il romanzo</a></li>
+  </ul>
+</nav>
+
+<!-- ————— HERO ————— -->
+<header class="hero">
+  <p class="kicker">apparato teorico · le frequenze di alder venn</p>
+  <h1 class="titolo">L'Archivio<br><em>della Coscienza</em></h1>
+  <div class="linea-rossa"></div>
+  <p class="hero-lead">
+    Tre carte scritte a margine del romanzo. Un saggio sulle origini della coscienza, un teorema costruito con assiomi e dimostrazione, e una teoria che prova a dire la cosa in termini falsificabili. Tre modi diversi di sostenere la stessa tesi: che l'io non è una voce sola.
+  </p>
+</header>
+
+<!-- ————— INDICE ————— -->
+<section class="indice reveal">
+  <ul class="indice-lista">
+    <li>
+      <a href="#carta-i">
+        <span class="indice-num">I</span>
+        <span class="indice-titolo">Le origini della coscienza</span>
+        <span class="indice-tag">saggio</span>
+      </a>
+    </li>
+    <li>
+      <a href="#carta-ii">
+        <span class="indice-num">II</span>
+        <span class="indice-titolo">Il Teorema della Coscienza di Alder Venn</span>
+        <span class="indice-tag">teorema</span>
+      </a>
+    </li>
+    <li>
+      <a href="#carta-iii">
+        <span class="indice-num">III</span>
+        <span class="indice-titolo">La Teoria dello Scarto Risonante</span>
+        <span class="indice-tag">teoria</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- ————— CARTA I ————— -->
+<article class="carta reveal" id="carta-i">
+  <div class="carta-head">
+    <p class="carta-num">I</p>
+    <p class="carta-tag">saggio</p>
+    <h2 class="carta-titolo">Le origini <em>della coscienza</em></h2>
+    <p class="carta-sottotitolo">Cinque teorie, quattro voci, una domanda che nessuno ha ancora chiuso.</p>
+  </div>
+
+  <div class="tesi">
+    La coscienza non è una cosa che hai. È una cosa che accade.
+  </div>
+
+  <div class="prosa">
+    <p>Nessuno sa da dove venga. Questo va detto subito, perché tutto il resto è più interessante se si parte da lì. Abbiamo mappe dettagliate del cervello, sappiamo quali aree si accendono quando riconosci un volto o menti a qualcuno, e non abbiamo la minima idea del perché quel processo si accompagni a un'esperienza invece di svolgersi al buio, come fa la fotosintesi.</p>
+    <p>Le teorie che seguono non risolvono il problema. Lo circondano da lati diversi. Le ho assegnate alle quattro voci di Alder perché ognuna, letta bene, somiglia a una di loro — e perché un romanzo è un modo di pensare come un altro, solo più lento.</p>
+
+    <h3>Emergentismo — la voce di Natan</h3>
+    <p>La versione più sobria: la coscienza è ciò che compare quando un sistema abbastanza complesso si organizza in un certo modo, come la bagnabilità compare nell'acqua senza essere una proprietà della singola molecola. Nessuna magia, nessun ingrediente aggiuntivo — solo struttura, e abbastanza di essa.</p>
+    <p>È la posizione di chi vuole tenere i piedi per terra, e ha un difetto onesto: spiega perfettamente <em>che</em> succede e non spiega affatto <em>perché</em> succede a qualcuno. L'emergenza descrive il ponte, non chi lo attraversa. Natan direbbe che è una sinapsi, e non sarebbe sbagliato. Sarebbe solo insufficiente.</p>
+
+    <h3>Spazio di lavoro globale — la voce di Carnival</h3>
+    <p>Il cervello lavora in parallelo, molti processi contemporaneamente, la maggior parte al buio. Cosciente è solo ciò che vince l'accesso a un palcoscenico condiviso e viene trasmesso al resto del sistema. La coscienza, in questa lettura, non è un luogo: è una <strong>diffusione</strong>. Un annuncio.</p>
+    <p>Il che significa che l'io somiglia meno a un re e più a un portavoce: non decide, riferisce. Carnival è esattamente questo — il tenente che raccoglie le prove, istruisce il processo e pronuncia la sentenza sapendo benissimo che le indagini le hanno fatte altri, nel buio, mentre lui non guardava.</p>
+
+    <h3>Informazione integrata — la voce di Omen</h3>
+    <p>Qui il criterio si sposta: non conta cosa fa il sistema, conta quanta informazione riesce a tenere insieme in un modo che non si può scomporre senza perdite. Se il tutto dice più della somma delle parti, c'è esperienza; e ce n'è in misura proporzionale a quell'irriducibilità.</p>
+    <p>È la teoria più elegante e la più scomoda, perché non traccia un confine netto tra chi sente e chi no: apre a gradi bassissimi di esperienza in sistemi che non chiameremmo mai soggetti. Omen è la voce giusta per questa: non interviene, non giudica, non parla. Tiene insieme. È la linea d'ombra che permette alle cose di esistere.</p>
+
+    <h3>Panpsichismo — la voce di Andrew</h3>
+    <p>La mossa radicale: se non riesci a spiegare come l'esperienza nasca dalla materia inerte, forse la materia non è inerte. Forse una forma minima di interiorità sta alla base delle cose come la carica o la massa, e i cervelli non la producono — la organizzano, la concentrano, la rendono dicibile.</p>
+    <p>Sembra una fuga mistica e non lo è: è un tentativo di non pagare due volte il prezzo del salto. Il suo problema è la combinazione — perché tanti frammenti di esperienza dovrebbero fondersi in un solo punto di vista invece di restare una folla? Andrew è il corpo, il desiderio, la materia che chiede la sua parte. Ha senso che tocchi a lui dire che la carne sente da prima e da sotto.</p>
+
+    <h3>La mente bicamerale — l'ipotesi che riguarda Alder</h3>
+    <p>L'ipotesi di Julian Jaynes è la più contestata e la più utile a un romanzo: che l'io unitario di cui siamo così sicuri sia un'invenzione recente, e che prima gli esseri umani non deliberassero ma <em>udissero</em>. Ordini, voci, presenze — attribuite agli dèi perché non c'era ancora un modo di riconoscerle come proprie.</p>
+    <p>Non serve crederci del tutto. Basta prenderne il sospetto: che il modello di una voce sola e di un nome solo sulla porta sia stato una parentesi utile, come la partita doppia, e non l'ultima parola. In quella luce, Alder non è un uomo rotto. È un uomo in anticipo.</p>
+
+    <h3>Cosa resta</h3>
+    <p>Che la coscienza non sia un oggetto ma un evento: una negoziazione permanente tra voci, memorie, corpi e città, che per comodità firmiamo con un nome solo. Alle tre di notte, quando la voce parla e tu ascolti, non stai assistendo a un guasto. Stai assistendo all'origine: qualcuno dentro che parla, qualcuno dentro che ascolta, e nel mezzo — in quello scarto minimo, in quella frequenza — la cosa più strana dell'universo. Qualcuno che si chiede chi sia.</p>
+  </div>
+
+  <div class="voce-margine">
+    <b>a margine</b><br>
+    Natan direbbe che è una sinapsi. Carnival, che è uno spettacolo. Omen, che è un presagio. Andrew chiederebbe di dormire.
+  </div>
+</article>
+
+<!-- ————— CARTA II ————— -->
+<article class="carta reveal" id="carta-ii">
+  <div class="carta-head">
+    <p class="carta-num">II</p>
+    <p class="carta-tag">teorema</p>
+    <h2 class="carta-titolo">Il Teorema della Coscienza <em>di Alder Venn</em></h2>
+    <p class="carta-sottotitolo">Dagli appunti ritrovati di un insegnante di filosofia — margine sinistro di un registro di classe.</p>
+  </div>
+
+  <div class="tesi">
+    La coscienza non è una voce. È l'interferenza tra le voci.
+  </div>
+
+  <div class="prosa">
+    <p><strong>Enunciato.</strong> Dato un sistema di almeno due voci interne non coincidenti, l'io emerge non come somma delle voci né come loro vincitrice, ma come la frequenza risultante della loro interferenza — e non esiste in nessun altro punto del sistema.</p>
+
+    <h3>Assiomi</h3>
+  </div>
+
+  <div class="assioma">
+    <p class="assioma-nome">Assioma I — di Natan, o della molteplicità</p>
+    <p>Nessuna mente contiene una sola voce. Chi sostiene il contrario non ha mai discusso con se stesso alle tre di notte, oppure ha perso la discussione e chiama pace il risultato.</p>
+  </div>
+  <div class="assioma">
+    <p class="assioma-nome">Assioma II — di Andrew, o della divergenza</p>
+    <p>Ogni voce vuole qualcosa di diverso. Se volessero la stessa cosa sarebbero una voce sola, e il sistema collasserebbe in un uomo felice: configurazione mai osservata in natura.</p>
+  </div>
+  <div class="assioma">
+    <p class="assioma-nome">Assioma III — di Carnival, o del processo</p>
+    <p>Ogni voce chiede udienza e nessuna ha giurisdizione. Il tribunale interno emette sentenze che non può eseguire; per questo continua a riaprire il caso.</p>
+  </div>
+  <div class="assioma">
+    <p class="assioma-nome">Assioma IV — di Omen, o dell'osservazione</p>
+    <p>Esiste in ogni sistema una posizione che registra e non interviene. Non è una voce: è la condizione perché le altre si sentano. Senza di essa il rumore non diventa segnale.</p>
+  </div>
+
+  <div class="prosa">
+    <h3>Dimostrazione (per assurdo)</h3>
+    <p>Si supponga che l'io coincida con una delle voci — chiamiamola <em>v</em>. Allora le altre voci sarebbero oggetti per <em>v</em>: percepite, non vissute. Ma l'esperienza di essere in conflitto con se stessi non è l'esperienza di ascoltare un estraneo: è l'esperienza di essere <em>entrambe</em> le parti del conflitto, e di soffrirne da tutte e due. Se l'io fosse solo <em>v</em>, il conflitto non farebbe male: sarebbe una notizia.</p>
+    <p>Si supponga allora che l'io sia la somma di tutte le voci. Ma una somma non ha punto di vista: la folla non ha un'opinione, ha una statistica. E l'io, qualunque cosa sia, ha un punto di vista — è la sola cosa che ha, quando gli togli tutto il resto.</p>
+    <p>Non è dunque una voce né la loro somma. Resta una sola posizione libera: quella che le voci occupano <em>insieme</em> senza che nessuna la occupi da sola — l'onda che nasce dove due onde si incontrano, e che non appartiene a nessuna delle due. La coscienza è quel battimento.</p>
+
+    <h3>Corollari</h3>
+  </div>
+
+  <ul class="lista-pulita">
+    <li><b>Corollario del silenzio.</b> Quando le voci tacciono tutte insieme, l'io non si rafforza: si assottiglia. La pace perfetta e l'assenza sono indistinguibili dall'interno.</li>
+    <li><b>Corollario della cicatrice.</b> Una frattura guarita non cancella il taglio: lo trasforma in una mappa. L'unità che ha attraversato la separazione possiede coscienza di sé; quella che non l'ha attraversata possiede solo se stessa.</li>
+    <li><b>Corollario di Catherine.</b> L'altro non completa ciò che manca. Rivela ciò che era già intero e non ricordava di esserlo.</li>
+    <li><b>Corollario dei portici.</b> Ogni struttura esterna riflette un'architettura interiore. Una città è coscienza collettiva costruita in pietra.</li>
+  </ul>
+
+  <div class="prosa">
+    <h3>Scolio</h3>
+    <p>Il teorema non consola. Dice che l'io è un fenomeno di interferenza, quindi instabile per costruzione: si stabilizza solo mentre le voci continuano a parlare, e sparisce quando una vince. Chi cerca di zittirle per diventare finalmente uno scopre di essere diventato nessuno.</p>
+    <p>Da cui la sola prescrizione ricavabile: non ridurre il numero delle voci. Imparare a restare nel mezzo del rumore un secondo di più.</p>
+  </div>
+
+  <p class="qed">Q.E.D.</p>
+</article>
+
+<!-- ————— CARTA III ————— -->
+<article class="carta reveal" id="carta-iii">
+  <div class="carta-head">
+    <p class="carta-num">III</p>
+    <p class="carta-tag">teoria</p>
+    <h2 class="carta-titolo">La Teoria <em>dello Scarto Risonante</em></h2>
+    <p class="carta-sottotitolo">Un'ipotesi costruita per essere smentita. Se non è falsificabile, non è una teoria: è un'atmosfera.</p>
+  </div>
+
+  <div class="tesi">
+    La coscienza è ciò che accade quando un sistema predittivo entra in risonanza con il proprio errore di predizione.
+  </div>
+
+  <div class="prosa">
+    <p>Il punto di partenza è ormea acquisito in molte scienze della mente: un cervello non riceve il mondo, lo prevede. Genera continuamente ipotesi su ciò che sta per accadere e confronta la previsione con ciò che arriva. Ciò che circola non è l'immagine del mondo — è la <strong>differenza</strong> tra il mondo previsto e il mondo trovato. Lo scarto.</p>
+    <p>Di solito lo scarto viene assorbito: il sistema corregge il modello, oppure agisce sul mondo per far tornare i conti, e la faccenda si chiude. La tesi di questa teoria è che l'esperienza compaia nel caso in cui lo scarto <em>non</em> si chiude — quando l'errore, invece di essere smaltito, rientra nel circuito che l'ha prodotto e comincia a oscillare. Non un calcolo che converge: un calcolo che risuona.</p>
+
+    <h3>Le tre conseguenze immediate</h3>
+  </div>
+
+  <ul class="lista-pulita">
+    <li><b>Il sé non è il regista.</b> È il centro di imputazione degli scarti: il punto a cui il sistema attribuisce gli errori per poterli usare. Non chi decide, ma dove si accumula il debito.</li>
+    <li><b>Il sentire ha una temperatura.</b> L'intensità di un'esperienza non dipende dalla quantità di informazione ma dall'ampiezza della risonanza — da quanto a lungo lo scarto rimbalza prima di venire assorbito. Il dolore è uno scarto che non trova via d'uscita.</li>
+    <li><b>Il tempo vissuto è il periodo dell'oscillazione.</b> Il presente non è un istante, è la durata del rimbalzo. Per questo negli stati di crisi il tempo si dilata: la frequenza cambia.</li>
+  </ul>
+
+  <div class="prosa">
+    <h3>Che cosa deve spiegare</h3>
+    <p>Una teoria della coscienza si giudica dai casi limite, non dai casi facili. Questa deve dar conto del sogno (un sistema che continua a predire senza correzione esterna, dove la risonanza gira a vuoto e la trama si sfilaccia), dell'anestesia (dove non si spegne il calcolo ma il rientro dello scarto: l'oscillazione viene smorzata), dei casi in cui una funzione resta e l'esperienza no — la vista che guida la mano senza che nessuno veda niente — e infine dell'attenzione, che in questa lettura è la selezione di quale scarto ha diritto di risuonare.</p>
+
+    <h3>Previsioni falsificabili</h3>
+  </div>
+
+  <ul class="lista-pulita">
+    <li>Interrompere selettivamente il <b>rientro</b> del segnale di errore verso i livelli che l'hanno generato dovrebbe abolire l'esperienza lasciando intatta la prestazione.</li>
+    <li>La qualità soggettiva di uno stato dovrebbe correlare con il <b>regime oscillatorio</b> dello scarto, non con l'intensità dello stimolo.</li>
+    <li>Un sistema artificiale che predice senza mai rimettere in circolo il proprio errore dovrebbe restare al buio <b>per quanto competente</b> diventi.</li>
+    <li>Stati in cui il modello di sé si allenta — meditazione avanzata, alcune condizioni farmacologiche — dovrebbero mostrare non meno attività, ma <b>meno imputazione</b>: gli scarti smettono di avere un proprietario.</li>
+  </ul>
+
+  <div class="prosa">
+    <h3>L'obiezione dello zombie</h3>
+    <p>Si dirà: si può concepire un sistema identico al nostro sotto ogni aspetto funzionale e completamente al buio. Ma la sensazione di poterlo concepire nasce da un dettaglio della posizione di chi lo concepisce: descriviamo il circuito dall'esterno, cioè dall'unico punto in cui la risonanza, per definizione, non si sente. Il buio dello zombie non è nella macchina. È nella prospettiva di chi la guarda.</p>
+  </div>
+
+  <p class="chiusa">
+    Ogni teoria della coscienza è scritta da ciò che vorrebbe spiegare. Questa non fa eccezione: è uno scarto che prova a predirsi. Se vi sembra incompleta, funziona.
+  </p>
+</article>
+
+<!-- ————— RITORNO ————— -->
+<section class="ritorno reveal">
+  <p class="carta-tag" style="margin-top:0;">il romanzo</p>
+  <h2 class="carta-titolo" style="max-width:760px;">Le tre carte sono l'impalcatura. <em>Il romanzo è la casa.</em></h2>
+  <p class="carta-sottotitolo" style="max-width:640px;">
+    <em>La Frequenza di Alder Venn</em> mette tutto questo in una città, in un corpo e in una notte di marzo. Sedici capitoli, il Teorema in appendice, l'epilogo del taccuino rosso.
+  </p>
+  <div class="cta-group">
+    <a href="index.html#acquisto" class="btn btn-primario">Vai al romanzo</a>
+    <a href="index.html" class="btn btn-secondario">Torna alla home</a>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-logo">L'Archivio della Coscienza — Torino</p>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#carta-i">Carte</a></li>
+    <li><a href="index.html#contatti">Contatti</a></li>
+  </ul>
+</footer>
+
+<script>
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 40) { nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+  });
+
+  var osservatore = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('visibile'); osservatore.unobserve(e.target); }
+    });
+  }, { threshold:0.1 });
+  document.querySelectorAll('.reveal').forEach(function(el){ osservatore.observe(el); });
+</script>
+
+</body>
+</html>
